@@ -41,13 +41,14 @@ joystick down, MENU/OK. This is the installer's own function.
 
 ## Tested
 
-On one X-E5 1.12: installed with this card, starts by itself, bird mode works.
+On one X-E5 1.12: installed with this card, starts by itself, bird mode works,
+also after the camera has switched itself off and is woken up again.
 
 In the emulator: install, start without a card, drive to CH and a burst, back to
 single, damaged data starts as stock, SD boot v1 cards still start afterwards.
 
 Not tested: removal, the Fn button RECALL CUSTOM 1 SETTING in this version,
-waking after automatic power off, updating from or to FUREZ.
+updating from or to FUREZ.
 
 ## Limits
 
