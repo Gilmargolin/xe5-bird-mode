@@ -1,64 +1,143 @@
-# Bird mode that starts by itself, Fujifilm X-E5 firmware 1.12
+# Bird mode and dial choices, Fujifilm X-E5 firmware 1.12
 
-When you pick a custom setting (C1 to C7) saved with **electronic shutter** and
-**pre-shot ON**, the drive switches to **CH burst**. When you leave it, the drive
-goes back to single. Nothing else changes: the camera keeps Fujifilm's own menus
-and look, and it starts normally, without a card and without holding the dials.
+- **Bird mode:** pick a custom setting with pre-shot, and the drive switches to
+  CH burst by itself.
+- **Dial choices:** C1 to C7 or Auto ISO on a command dial, ISO on the exposure
+  dial. You choose them in the camera's own menu.
 
-This is one 1 KB data file, `FUREZ.BIN`, for the install card of
+The camera keeps Fujifilm's menus and look. It starts normally, without a card
+and without holding the dials.
+
+This is one small data file, `FUREZ.BIN`, for the install card of
 [FUREZ 1.1.8](https://github.com/teiermobi/furez/releases/tag/xe5-furez-1.1.8)
 by teiermobi. That installer does all the work. It is not included here: get it
 from teiermobi's release. The FUREZ interface itself is not installed.
 
+Only want bird mode? Take
+[version 1.0.0](https://github.com/Gilmargolin/xe5-bird-mode/releases/tag/v1.0.0).
+
 > **This writes to the camera's internal memory.** X-E5 with firmware 1.12 only.
-> It has been installed on **one** camera. Removing it has **not been tested on
+> I know of **one** camera it runs on, mine. Removing it has **not been tested on
 > any camera**. There is no warranty, and Fujifilm says its own may be void once
 > other software is installed. You do this at your own risk.
 
+## What it does
+
+**Bird mode.** When you pick a custom setting (C1 to C7) saved with electronic
+shutter and pre-shot ON, the drive switches to CH burst. When you leave it, the
+drive goes back to single.
+
+**Command dials.** SET UP > BUTTON/DIAL SETTING > COMMAND DIAL SETTING has two
+more functions, for all four places of the front dial and for the rear dial.
+Everything Fujifilm offers is still in the list.
+
+- `CUSTOM CHANGE`: a turn opens the list C1 to C7, more turns move in it. Press
+  the dial or MENU/OK to select. Half-press the shutter button or press BACK, and
+  nothing changes. The list shows only custom settings that you have saved.
+- `AUTO-ISO`: the dial goes through AUTO1, AUTO2 and AUTO3.
+
+**Exposure dial.** SET UP > BUTTON/DIAL SETTING has a new row, `EXPOSURE DIAL`:
+EXPOSURE COMPENSATION as before, or ISO. With ISO, each place is a fixed value,
+the same in every mode:
+
+```
++3       12800        +1        3200        -1         500
++2 2/3   10000        +2/3      2000        -1 1/3     400
++2 1/3    8000        +1/3      1600        -1 2/3     320
++2        6400         0        1000        -2         250
++1 2/3    5000        -1/3       800        -2 1/3     200
++1 1/3    4000        -2/3       640        -2 2/3     160
+ C       Auto ISO                           -3         125
+```
+
+`C` takes the Auto ISO used last. 1250 and 2500 are left out so that the range
+fits on the dial. What was set last counts, by whichever dial or menu, even if the
+exposure dial then points at another value. To keep exposure compensation at hand,
+put it on a command dial.
+
+**Quick Menu.** The front dial changes the value and the rear dial moves, the
+other way round from Fujifilm's. This has no setting. Everything else works as
+before until you choose something.
+
 ## Install
+
+The steps are the same for a first install and for an update.
 
 1. Have a way back first: an SD boot v1 card that you have seen start your
    camera. It gets the camera running, but it does not repair the memory.
-2. Charge the battery fully and unplug USB. Format a 4 to 32 GB card in the
-   camera (this erases the card).
+2. Charge the battery fully and unplug USB. Format a card in the camera (this
+   erases the card). **A 128 GB card worked here**, formatted as exFAT by the
+   camera. Cards up to 32 GB get FAT32, which teiermobi has used.
 3. Copy the three files of `2-install` from the FUREZ 1.1.8 zip to the top level
-   of the card. Then replace `FUREZ.BIN` with the one from here.
+   of the card. Then replace `FUREZ.BIN` with the one from here. Eject the card
+   before you take it out.
 4. Battery out and back in. Hold both command dials pressed in, switch on, let go
    after about 2 seconds.
 5. The page says "Install FUREZ". That is the installer's own text. Press
-   MENU/OK **once**. This only reads. It must say `Ready`, `Version 1.0.0` and
-   `Setup 7ed026ba`.
-6. Press MENU/OK again and do not switch off. It must say `Installed` and
-   `Setup 76210b67`.
+   MENU/OK **once**. This only reads. It must say:
+
+   ```
+   first install        Ready              Version 1.4.0          Setup 7ed026ba
+   update from 1.0.0    Ready to update    From 1.0.0 to 1.4.0    Setup 76210b67
+   ```
+
+   With the file of version 1.0.0 the page says 1.0.0 in place of 1.4.0.
+
+6. Press MENU/OK again and do not switch off. It must say `Installed`,
+   `Version 1.4.0` and `Setup 76210b67`.
 7. Switch off, take out the card, battery out and back in, switch on normally.
 
-If a screen shows anything else, stop, take a photo and switch off.
+If a screen shows anything else, stop, take a photo and switch off. If the page
+does not appear at all, nothing was written. Copy the files again, if need be to
+another card: here a card or its reader stored files wrongly, without any error
+message.
 
-If FUREZ is already installed, this replaces it. That case is untested.
+Use the card of FUREZ 1.1.8. Newer install cards are untested with this file.
+
+**Back to bird mode only:** the same steps with the `FUREZ.BIN` of 1.0.0. The page
+says `From 1.4.0 to 1.0.0`.
 
 **Remove it before any Fujifilm firmware update:** start the same card, MENU/OK,
 joystick down, MENU/OK. This is the installer's own function.
 
+Without 1.4.0, a dial set to `CUSTOM CHANGE` is back at FILM SIMULATION, one set
+to `AUTO-ISO` at ISO, and the exposure dial at exposure compensation.
+
 ## Tested
 
-On one X-E5 1.12: installed with this card, starts by itself, bird mode works,
-also after the camera has switched itself off and is woken up again.
+On one X-E5 1.12:
 
-In the emulator: install, start without a card, drive to CH and a burst, back to
-single, damaged data starts as stock, SD boot v1 cards still start afterwards.
+- 1.0.0: first install, starts by itself, bird mode works, also after the camera
+  has switched itself off and is woken up again.
+- 1.4.0: installed over 1.0.0 from a 128 GB card (exFAT). It starts by itself, and
+  the exposure dial sets the ISO, in manual exposure too.
 
-Not tested: removal, the Fn button RECALL CUSTOM 1 SETTING in this version,
-updating from or to FUREZ.
+1.4.0 in the emulator:
+
+- first install on an untouched 1.12, update from 1.0.0, back to 1.0.0, removing
+- nothing chosen: all settings come out as on the stock camera
+- the dials in P, S, A, M and movie mode, in all drive modes, during a half-press,
+  photos, lists, menus and playback, after switching off and on and after a reset
+- menus in English, French and German
+
+Not tested on a camera: a first install with 1.4.0, removing, updating from or to
+FUREZ.
 
 ## Limits
 
-- It reacts to picking a custom setting, not to switching pre-shot on by hand.
+- Bird mode reacts to picking a custom setting, not to switching pre-shot on by
+  hand.
 - Leaving a bird setting by turning the film simulation dial keeps the drive at CH.
+- The new menu entries are in English in every language.
+- Some modes do not offer every ISO. The camera then adjusts by itself: DR400
+  becomes DR200 or DR100 below ISO 500, F-Log takes 500.
 
 ## Build
 
-`python3 build.py` makes the same `FUREZ.BIN` from `bird.s` and `loader-hook.s`:
-sha256 `27de1fdf04d8ff226edcc0757f406933bb4cf0653ceb8c176e5ba4156b082b02`.
+`python3 build.py` makes the same `FUREZ.BIN` from `bird.s`, `dials.s` and
+`loader-hook.s`: sha256
+`7d7f50b7b7b98b35dd1320c0f56f8a3ddbf7f3d3e6460c85702e2e73c50df8de`.
+It needs Apple's command line tools and reads no Fujifilm file.
 
 ## Credits and license
 
