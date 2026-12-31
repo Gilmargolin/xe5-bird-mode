@@ -109,8 +109,9 @@ On one X-E5 1.12:
 
 - 1.0.0: first install, starts by itself, bird mode works, also after the camera
   has switched itself off and is woken up again.
-- 1.4.0: installed over 1.0.0 from a 128 GB card (exFAT). It starts by itself, and
-  the exposure dial sets the ISO, in manual exposure too.
+- 1.4.0: installed over 1.0.0 from a 128 GB card (exFAT). It starts by itself. The
+  exposure dial sets the ISO, in manual exposure too. CUSTOM CHANGE works on the
+  front dial and AUTO-ISO on the rear dial.
 
 1.4.0 in the emulator:
 
