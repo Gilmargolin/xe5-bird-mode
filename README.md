@@ -8,13 +8,18 @@
 The camera keeps Fujifilm's menus and look. It starts normally, without a card
 and without holding the dials.
 
-This is one small data file, `FUREZ.BIN`, for the install card of
-[FUREZ 1.1.8](https://github.com/teiermobi/furez/releases/tag/xe5-furez-1.1.8)
-by teiermobi. That installer does all the work. It is not included here: get it
-from teiermobi's release. The FUREZ interface itself is not installed.
+This is one small data file, `FUREZ.BIN`, for the install card of FUREZ by
+teiermobi. That installer does all the work. It is not included here: get it from
+teiermobi's release, either
+[1.1.8](https://github.com/teiermobi/furez/releases/tag/xe5-furez-1.1.8), which I
+used on my camera, or
+[1.2.4](https://github.com/teiermobi/furez/releases/tag/xe5-furez-1.2.4), tested
+with this file in the emulator only. The FUREZ interface itself is not installed.
 
 Only want bird mode? Take
 [version 1.0.0](https://github.com/Gilmargolin/xe5-bird-mode/releases/tag/v1.0.0).
+Have 1.4.0? Then you have everything: 1.4.1 only adds the name "Bird mode" for the
+page of the newer install cards.
 
 > **This writes to the camera's internal memory.** X-E5 with firmware 1.12 only.
 > I know of **one** camera it runs on, mine. Removing it has **not been tested on
@@ -68,23 +73,27 @@ The steps are the same for a first install and for an update.
 2. Charge the battery fully and unplug USB. Format a card in the camera (this
    erases the card). **A 128 GB card worked here**, formatted as exFAT by the
    camera. Cards up to 32 GB get FAT32, which teiermobi has used.
-3. Copy the three files of `2-install` from the FUREZ 1.1.8 zip to the top level
-   of the card. Then replace `FUREZ.BIN` with the one from here. Eject the card
+3. Copy the three files of `2-install` from the FUREZ zip to the top level of the
+   card. Then replace `FUREZ.BIN` with the one from here. Eject the card
    before you take it out.
 4. Battery out and back in. Hold both command dials pressed in, switch on, let go
    after about 2 seconds.
-5. The page says "Install FUREZ". That is the installer's own text. Press
-   MENU/OK **once**. This only reads. It must say:
+5. The page says "Install Bird mode" with the card of 1.2.4. With the one of 1.1.8
+   it says "Install FUREZ", that is its own text. Press MENU/OK **once**. This only
+   reads. It must say:
 
    ```
-   first install        Ready              Version 1.4.0          Setup 7ed026ba
-   update from 1.0.0    Ready to update    From 1.0.0 to 1.4.0    Setup 76210b67
+   card    in the camera    page
+   1.2.4   nothing yet      Ready              Bird mode 1.4.1        Setup 7ed026ba
+   1.2.4   1.0.0 or 1.4.0   Ready to replace   Bird mode 1.4.1        Setup 76210b67
+   1.1.8   nothing yet      Ready              Version 1.4.1          Setup 7ed026ba
+   1.1.8   1.0.0 or 1.4.0   Ready to update    From 1.4.0 to 1.4.1    Setup 76210b67
    ```
 
-   With the file of version 1.0.0 the page says 1.0.0 in place of 1.4.0.
+   Over 1.0.0 the last line says `From 1.0.0 to 1.4.1`.
 
-6. Press MENU/OK again and do not switch off. It must say `Installed`,
-   `Version 1.4.0` and `Setup 76210b67`.
+6. Press MENU/OK again and do not switch off. It must say `Installed`, `1.4.1` and
+   `Setup 76210b67`.
 7. Switch off, take out the card, battery out and back in, switch on normally.
 
 If a screen shows anything else, stop, take a photo and switch off. If the page
@@ -92,16 +101,17 @@ does not appear at all, nothing was written. Copy the files again, if need be to
 another card: here a card or its reader stored files wrongly, without any error
 message.
 
-Use the card of FUREZ 1.1.8. Newer install cards are untested with this file.
+Other versions of the install card are not tested with this file.
 
-**Back to bird mode only:** the same steps with the `FUREZ.BIN` of 1.0.0. The page
-says `From 1.4.0 to 1.0.0`.
+**Bird mode only:** the same steps with the `FUREZ.BIN` of 1.0.0, also to go back
+from 1.4.1. That file has no name in it. The card of 1.2.4 therefore says "Install
+this file" and `Version 1.0.0`, the one of 1.1.8 `From 1.4.1 to 1.0.0`.
 
 **Remove it before any Fujifilm firmware update:** start the same card, MENU/OK,
 joystick down, MENU/OK. This is the installer's own function.
 
-Without 1.4.0, a dial set to `CUSTOM CHANGE` is back at FILM SIMULATION, one set
-to `AUTO-ISO` at ISO, and the exposure dial at exposure compensation.
+After either of these, a dial set to `CUSTOM CHANGE` is back at FILM SIMULATION,
+one set to `AUTO-ISO` at ISO, and the exposure dial at exposure compensation.
 
 ## Tested
 
@@ -113,16 +123,21 @@ On one X-E5 1.12:
   exposure dial sets the ISO, in manual exposure too. CUSTOM CHANGE works on the
   front dial and AUTO-ISO on the rear dial.
 
-1.4.0 in the emulator:
+In the emulator:
 
-- first install on an untouched 1.12, update from 1.0.0, back to 1.0.0, removing
+- 1.4.1 with the cards of 1.1.8 and 1.2.4: first install on an untouched 1.12,
+  over 1.4.0, and from there to 1.0.0. With 1.2.4 also over 1.0.0, over FUREZ
+  1.2.4, and removing. Then a start without a card each time. The program itself
+  is the one of 1.4.0, byte for byte.
+- 1.0.0 with the card of 1.2.4: first install
+- 1.4.0 with the card of 1.1.8: first install, over 1.0.0, back to 1.0.0, removing
 - nothing chosen: all settings come out as on the stock camera
 - the dials in P, S, A, M and movie mode, in all drive modes, during a half-press,
   photos, lists, menus and playback, after switching off and on and after a reset
 - menus in English, French and German
 
-Not tested on a camera: a first install with 1.4.0, removing, updating from or to
-FUREZ.
+Not tested on a camera: 1.4.1, the card of 1.2.4 with this file, a first install
+with the dial choices, removing, and replacing FUREZ.
 
 ## Limits
 
@@ -137,7 +152,7 @@ FUREZ.
 
 `python3 build.py` makes the same `FUREZ.BIN` from `bird.s`, `dials.s` and
 `loader-hook.s`: sha256
-`7d7f50b7b7b98b35dd1320c0f56f8a3ddbf7f3d3e6460c85702e2e73c50df8de`.
+`97aa70e1fed0b38c4f87043b3ad4520a8dfb55d8fbec8dfbf5ffd231cb6af1b0`.
 It needs Apple's command line tools and reads no Fujifilm file.
 
 ## Credits and license

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds FUREZ.BIN: bird mode and dial choices for the Fujifilm X-E5 1.12, as data for the FUREZ 1.1.8 install card.
+"""Builds FUREZ.BIN: bird mode and dial choices for the Fujifilm X-E5 1.12, as data for the install card of FUREZ.
 
   python3 build.py [OUTPUT]        needs Apple's clang (arm64) and nm; reads no Fujifilm file
 
@@ -11,8 +11,9 @@ import hashlib, pathlib, struct, subprocess, sys, tempfile, zlib
 HERE = pathlib.Path(__file__).resolve().parent
 BASE = 0xF2D000         # free area in RAM where the code runs: bird mode,
 DIALS = BASE + 0x400    # then the dials, then the longer menu lists, then the loader hook
-VERSION = 0x10400       # the install page shows "Version 1.4.0"
-EXPECTED = "7d7f50b7b7b98b35dd1320c0f56f8a3ddbf7f3d3e6460c85702e2e73c50df8de"
+VERSION = 0x10401       # the install page shows "1.4.1"
+NAME = b"Bird mode"     # and this, from FUREZ 1.2.2 on; up to 20 letters
+EXPECTED = "97aa70e1fed0b38c4f87043b3ad4520a8dfb55d8fbec8dfbf5ffd231cb6af1b0"
 B, BL = 0x14000000, 0x94000000
 
 
@@ -150,6 +151,7 @@ body = struct.pack("<4IQ32s", 0x48 + len(code) + len(table), len(code), len(earl
 start = b"FMSDB2\0\0" + struct.pack("<I", 1)
 program = start + struct.pack("<I", zlib.crc32(start + bytes(4) + body)) + body
 result = struct.pack("<4I", 0x315A5546, len(program), rotating_sum(program), VERSION) + program
+result += struct.pack("<2I20s", 0x454D414E, rotating_sum(program), NAME)
 output = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else HERE / "FUREZ.BIN")
 output.write_bytes(result)
 digest = hashlib.sha256(result).hexdigest()
